@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Quadrant Maker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">Quadrant Maker</div>
+    <div class="topbar-actions">
+      <button id="btn-new" class="ghost">New chart</button>
+      <button id="btn-settings" class="ghost">API key</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <!-- Chat with the bot -->
+    <section class="chat" aria-label="Chart assistant">
+      <div id="messages" class="messages" aria-live="polite"></div>
+      <div id="chips" class="chips"></div>
+      <form id="composer" class="composer">
+        <textarea id="input" rows="2" placeholder="Type your answer…" autocomplete="off"></textarea>
+        <button type="submit" class="primary">Send</button>
+      </form>
+    </section>
+
+    <!-- Chart + data -->
+    <section class="stage">
+      <div class="toolbar">
+        <label>Shade quadrant
+          <select id="sel-quadrant">
+            <option value="tl">Top-left</option>
+            <option value="tr">Top-right</option>
+            <option value="bl">Bottom-left</option>
+            <option value="br">Bottom-right</option>
+            <option value="none">None</option>
+          </select>
+        </label>
+        <div class="spacer"></div>
+        <button id="btn-table" class="ghost">Edit data</button>
+        <button id="btn-svg" class="ghost">Download SVG</button>
+        <button id="btn-png" class="primary">Download PNG</button>
+      </div>
+      <div id="chart-wrap" class="chart-wrap">
+        <div class="empty">Answer the bot's questions and your chart appears here.</div>
+      </div>
+      <div id="tooltip" class="tooltip" hidden></div>
+
+      <div id="table-panel" class="table-panel" hidden>
+        <div class="table-head">
+          <strong>Data</strong>
+          <span class="muted">Scores run from −10 to +10. Edit cells, then Apply.</span>
+          <div class="spacer"></div>
+          <button id="btn-add-row" class="ghost">Add row</button>
+          <button id="btn-apply" class="primary">Apply</button>
+        </div>
+        <div class="table-scroll">
+          <table id="data-table">
+            <thead><tr><th>Name</th><th>X score</th><th>Y score</th><th>Y value (label)</th><th>Note</th><th></th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <details>
+          <summary>Paste CSV instead</summary>
+          <p class="muted">Columns: <code>name,x,y,value,note</code> (value and note optional).</p>
+          <textarea id="csv-input" rows="6" placeholder="name,x,y,value,note&#10;Koramangala,3.2,4,₹45k,Great food"></textarea>
+          <button id="btn-csv" class="ghost">Load CSV</button>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="dlg-settings">
+    <form method="dialog" class="dialog-body">
+      <h2>Anthropic API key</h2>
+      <p>The bot uses Claude to suggest axes and estimate the data. Your key stays in this browser (localStorage) and is sent only to api.anthropic.com.</p>
+      <p class="muted">No key? You can still build charts by pasting CSV or using the demo data.</p>
+      <input id="api-key" type="password" placeholder="sk-ant-…" autocomplete="off" />
+      <div class="dialog-actions">
+        <button value="clear" class="ghost">Remove key</button>
+        <button value="save" class="primary">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
